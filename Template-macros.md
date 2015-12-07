@@ -1,6 +1,6 @@
 *Mostly based on Latte [templating](https://doc.nette.org/en/2.3/templating) and [macros](https://doc.nette.org/en/2.3/default-macros)*
 
-## `{set $x = 'y'|filters}`
+##### `{set $x = 'y'|filters}`
 
 Like `{var $x = 'y'}` macro, but `set` executes filters and assigns the result to the variable. `var` macro simply ignores filters.
 
@@ -15,7 +15,7 @@ Like `{var $x = 'y'}` macro, but `set` executes filters and assigns the result t
 // $slug = 'zluta-liska'
 </pre>
 
-## `{loop [$wp_query]}`
+##### `{loop [$wp_query]}`
 
 Makes loop through WP_Query, by default it takes the main `global $wp_query`, and in every iteration you get `$Post` object.
 
@@ -30,7 +30,7 @@ Makes loop through WP_Query, by default it takes the main `global $wp_query`, an
 {/loop}
 ```
 
-## `{loop [$wp_query]}`
+##### `{loop [$wp_query]}`
 
 Makes loop through WP_Query, by default it takes the main `global $wp_query`, and in every iteration you get `$Post` object.
 
@@ -45,7 +45,7 @@ Makes loop through WP_Query, by default it takes the main `global $wp_query`, an
 {/loop}
 ```
 
-## `{repeat [$count=5]}`
+##### `{repeat [$count=5]}`
 
 Just repeats the same code `$count` times (5 by default).
 
