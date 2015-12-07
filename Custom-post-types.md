@@ -1,0 +1,3 @@
+# How to use custom post types in MangoPress
+
+coming soon...
