@@ -1,0 +1,69 @@
+Mostly based on [Nette/Latte templating](https://doc.nette.org/en/2.3/templating)
+
+# Macros
+
+## `{set $x = 'y'|filters}`
+
+Like `{var $x = 'y'}` macro, but `set` executes filters and assigns the result to the variable. `var` macro simply ignores filters.
+
+<pre>
+{var $name = 'Žlutá liška'}
+
+{var $slug = $name | webalize}
+// filter is ignored
+// $slug = 'Žlutá liška'
+
+<b>{set $slug = $name | webalize}</b>
+// $slug = 'zluta-liska'
+</pre>
+
+## `{loop [$wp_query]}`
+
+Makes loop through WP_Query, by default it takes the main `global $wp_query`, and in every iteration you get `$Post` object.
+
+```
+{loop}
+  {dump $Post}
+{/loop}
+
+{var $customQuery = new WP_Query('post_type=event')}
+{loop $customQuery}
+  {dump $Post}
+{/loop}
+```
+
+## `{loop [$wp_query]}`
+
+Makes loop through WP_Query, by default it takes the main `global $wp_query`, and in every iteration you get `$Post` object.
+
+```
+{loop}
+  {dump $Post}
+{/loop}
+
+{var $customQuery = new WP_Query('post_type=event')}
+{loop $customQuery}
+  {dump $Post}
+{/loop}
+```
+
+## `{repeat [$count=5]}`
+
+Just repeats the same code `$count` times (5 by default).
+
+```
+// five times dumps `rand()`.
+{repeat}
+  {dump rand()}
+{/repeat}
+
+// ten times dumps `rand()`.
+{repeat 10}
+  {dump rand()}
+{/repeat}
+
+// randomly between the two arguments (min 1, max 100) dumps `rand()`.
+{repeat 1, 100}
+  {dump rand()}
+{/repeat}
+```
