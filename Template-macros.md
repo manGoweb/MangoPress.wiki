@@ -1,6 +1,4 @@
-Mostly based on [Nette/Latte templating](https://doc.nette.org/en/2.3/templating)
-
-# Macros
+*Mostly based on [Latte templating](https://doc.nette.org/en/2.3/templating)*
 
 ## `{set $x = 'y'|filters}`
 
