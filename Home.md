@@ -42,4 +42,4 @@ In DeployHQ we have prepared a MangoPress template. Beware to make writable the 
 - `npm install mango-cli`
 - `./node_modules/.bin/mango install`
 - `./node_modules/.bin/mango build`
-- `rm -rf ./temp/cache`
+- `rm -rf ./temp/cache/*`
