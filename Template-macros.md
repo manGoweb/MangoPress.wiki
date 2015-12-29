@@ -15,22 +15,37 @@ Like `{var $x = 'y'}` macro, but `set` executes filters and assigns the result t
 // $slug = 'zluta-liska'
 </pre>
 
-##### `{loop [$wp_query]}`
+##### `{each [$wp_query] [as $Post]}`
 
-Makes loop through WP_Query, by default it takes the main `global $wp_query`, and in every iteration you get `$Post` object.
+Makes loop through WP_Query or simple array, by default it takes the main `global $wp_query`, and in every iteration you get `$Post` object.
 
 ```
-{loop}
+// uses default global $wp_query
+{each}
   {dump $Post}
-{/loop}
+{/each}
+
+// works with regular arrays
+{each [1, 2, 3] as $x}
+  {dump $x}
+{/each}
+
+// uses default global $wp_query, but assigns the item to defined variable
+{each as $myPost}
+  {dump $myPost}
+{/each}
 
 {var $customQuery = new WP_Query('post_type=event')}
-{loop $customQuery}
+{each $customQuery}
   {dump $Post}
-{/loop}
+{/each}
+
+{each $customQuery as $myPost}
+  {dump $myPost}
+{/each}
 ```
 
-##### `{loop [$wp_query]}`
+##### `{loop [$wp_query]}` (but macro `{each}` is better)
 
 Makes loop through WP_Query, by default it takes the main `global $wp_query`, and in every iteration you get `$Post` object.
 
