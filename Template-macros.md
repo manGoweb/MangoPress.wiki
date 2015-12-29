@@ -1,5 +1,7 @@
 *Mostly based on Latte [templating](https://doc.nette.org/en/2.3/templating) and [macros](https://doc.nette.org/en/2.3/default-macros)*
 
+---
+
 ##### `{set $x = 'y'|filters}`
 
 Like `{var $x = 'y'}` macro, but `set` executes filters and assigns the result to the variable. `var` macro simply ignores filters.
@@ -14,6 +16,8 @@ Like `{var $x = 'y'}` macro, but `set` executes filters and assigns the result t
 <b>{set $slug = $name | webalize}</b>
 // $slug = 'zluta-liska'
 </pre>
+
+---
 
 ##### `{each [$wp_query] [as $Post]}`
 
@@ -45,6 +49,8 @@ Makes loop through WP_Query or simple array, by default it takes the main `globa
 {/each}
 ```
 
+---
+
 ##### `{loop [$wp_query]}` (but macro `{each}` is better)
 
 Makes loop through WP_Query, by default it takes the main `global $wp_query`, and in every iteration you get `$Post` object.
@@ -59,6 +65,8 @@ Makes loop through WP_Query, by default it takes the main `global $wp_query`, an
   {dump $Post}
 {/loop}
 ```
+
+---
 
 ##### `{repeat [$count=5]}`
 
