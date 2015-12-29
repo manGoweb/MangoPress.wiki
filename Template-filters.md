@@ -48,3 +48,20 @@ Unescapes html entities, which WordPress saves to database. Then escapes with st
 
 ##### `{$str | nbsp}`
 Replaces regular spaces with non-breaking UTF-8 characters.
+
+# Custom filters
+
+Lets add WPML Strings translate filter
+```
+// in functions.php
+
+MangoPressTemplatingFilterSet::$set['translate'] = function($string, $default = null, $domain = 'theme') {
+  return icl_t($domain, $string, $default);
+};
+
+// in template:
+{'my string to translate'|translate}
+
+// also available through macro
+{_'my string to translate'}
+```
