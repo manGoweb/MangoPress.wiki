@@ -8,7 +8,7 @@ There are four important sample files.
 
 Here you define custom post types for your website. You should get used to WordPress architecture, this is just a better way to define it.
 
-It should be pretty straight-forward. The icon names get from [here](https://developer.wordpress.org/resource/dashicons/) without the "dashicons-" prefix.
+It should be pretty straight-forward. The icon names get from [here](https://developer.wordpress.org/resource/dashicons/) without the `dashicons-` prefix.
 
 ## taxonomies.neon
 
