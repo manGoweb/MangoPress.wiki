@@ -31,7 +31,7 @@ Converts publish date value to `DateTime` object.
 ##### `{$Post | wp_meta:'meta_name'}`
 Returns single meta value.
 
-##### `{$Post | wp_meta_list}`
+##### `{$Post | wp_meta_list:'meta_name'}`
 Returns meta values as array.
 
 ##### `{$Post | wp_terms:'taxonomy_slug'}`
@@ -49,7 +49,7 @@ Unescapes html entities, which WordPress saves to database. Then escapes with st
 ##### `{$str | nbsp}`
 Replaces regular spaces with non-breaking UTF-8 characters.
 
-# Custom filters
+# Add your custom filters
 
 Lets add WPML Strings translate filter
 ```
