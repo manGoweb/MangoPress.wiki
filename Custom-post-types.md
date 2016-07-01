@@ -2,7 +2,7 @@
 
 See the `theme/define` directory. That's where the magic happens.
 
-There are four important sample files.
+There are four important sample files:
 
 ## post_types.neon
 
@@ -12,7 +12,7 @@ It should be pretty straight-forward. The icon names get from [here](https://dev
 
 ## taxonomies.neon
 
-Here you define taxonomies (categories) for post_types, terms are not necessary to define - they will be visible in the admin.
+Here you define taxonomies (categories) for post types, terms are not necessary to define - they will be visible in the admin.
 
 ## settings.neon
 
@@ -24,7 +24,7 @@ You define the title, icon and identificator to use in `meta_fields.neon`
 
 You need the [MetaBox](https://metabox.io/) plugin (free).
 
-Here you define the custom meta fields - inputs for custom properties for your post types, templates or settings pages. See the metabox documentation, NEON structure just simplify manual calling of its functions.
+Here you define the custom meta fields - inputs for custom properties for your post types, templates or settings pages. See the [MetaBox documentation](https://metabox.io/docs/), NEON structure just simplify manual calling of its functions.
 
 There are some useful paid plugins, which manGoweb has bought. So see their documentation.
 
