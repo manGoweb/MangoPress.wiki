@@ -28,6 +28,8 @@ You define the title, icon and identificator to use in `meta_fields.neon`
 
 [WordPress Codex about custom fields](https://codex.wordpress.org/Custom_Fields)
 
+[How to output meta fields in MangoPress](Template-filters)
+
 You need the [MetaBox](https://metabox.io/) plugin (free).
 
 Here you define the custom meta fields - inputs for custom properties for your post types, templates or settings pages. See the [MetaBox documentation](https://metabox.io/docs/), NEON structure just simplify manual calling of its functions.
