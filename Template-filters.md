@@ -49,6 +49,12 @@ Unescapes html entities, which WordPress saves to database. Then escapes with st
 ##### `{$str | nbsp}`
 Replaces regular spaces with non-breaking UTF-8 characters.
 
+##### `{$number | number:2}`
+Formats number to nice format, with optional decimal numbers.
+
+##### `{$str | czk:2}`
+Formats number, appends `,-` when no decimals and appends `Kč`.
+
 # Add your custom filters
 
 Lets add WPML Strings translate filter
