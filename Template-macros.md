@@ -6,6 +6,8 @@
 
 Like `{var $x = 'y'}` macro, but `set` executes filters and assigns the result to the variable. `var` macro simply ignores filters.
 
+*Since the Latte 2.4 similar thing is possible like `{var $x = ('y'|filters)}` - just wrap the expression in parentheses and there it is.*
+
 <pre>
 {var $name = 'Žlutá liška'}
 
