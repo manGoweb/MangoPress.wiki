@@ -34,3 +34,28 @@ if(isFormValid($form, __FILE__)) {
 // Don't forget to return the form in the end!
 return $form;
 ```
+
+# Forms in Latte
+
+```latte
+{form $Forms[contact]}
+	{formContainer frm}
+		<ul class="form-errors" n:if="count($form->getOwnErrors())">
+			<li n:foreach="$form->getOwnErrors() as $error">{$error}</li>
+		</ul>
+		<div class="form-control">
+			{label email}
+			{input email}
+			<div class="form-control-error" n:ifcontent>{inputError email}</div>
+		</div>
+		<div class="form-control">
+			{label message}
+			{input message}
+			<div class="form-control-error" n:ifcontent>{inputError message}</div>
+		</div>
+		<div class="form-control">
+			{input send}
+		</div>
+	{/formContainer}
+{/form}
+```
