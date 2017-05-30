@@ -26,6 +26,12 @@ $c->addTextarea('message', 'Message')
 
 $c->addSubmit('send', 'Send');
 
+$form->onValidate[] = function($form) {
+	if(rand(0, 100) > 50) {
+		$form->addError('Random error');
+	}
+};
+
 // This is MangoPress function to validate a form
 if(isFormValid($form, __FILE__)) {
 	dump($c->getValues());
