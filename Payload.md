@@ -344,3 +344,40 @@ function createMangowebBuilderDataset()
 }
 
 ```
+
+## Bonus round: performance
+
+Pokud to mas blbe udelany a opakuje se dokola spousteni stejnejch funkci, se stejnejma parametrama, ktery vracej stejny vysledky. Tak se tam da zapnout maly cachovani - jen v ramci jednoho behu skriptu...
+
+
+```php
+class Cached {
+	public static $enabled = TRUE;
+
+	private static $cache = [];
+
+	public static function __callStatic($name, $arguments) {
+			$key = serialize([ $name, $arguments ]);
+			if(isset(self::$cache[$key])) {
+					return self::$cache[$key];
+			}
+			return self::$cache[$key] = call_user_func_array($name, $arguments);
+	}
+}
+
+function narocnaFunkceCoNecoVraci($hodnota) {
+	sleep(1); // simulace narocnosti - trva 1 sekundu
+	return "vraceno:".$hodnota;
+}
+
+// tenhle foreach bude trvat cca 100 sekund
+for($i = 0; $i < 100; $i++) {
+	narocnaFunkceCoNecoVraci('foobar');
+}
+
+// tenhle foreach bude trvat cca 1 sekundu
+for($i = 0; $i < 100; $i++) {
+	// Staci pridat `Cached::` a stejne parametry budou vracet vzdy stejne vysledky
+	Cached::narocnaFunkceCoNecoVraci('foobar');
+}
+```
