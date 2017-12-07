@@ -264,6 +264,14 @@ function generateTemplates($collections)
 
 	return $templates;
 }
+
+function metaFields($id, $metas)
+{
+	return map(valKeys($metas), function($name) use ($id) {
+		return meta($id, $name);
+	});
+}
+
 ```
 
 ## Ukazka pouziti (do `functions.php`)
@@ -288,7 +296,7 @@ function fetch_page($id)
 	// loading template specific things
 	switch ($template) {
 		case 'front-page':
-			$result['customFrontPageData'] = meta($id, 'only_on_homepage');
+			$result['meta'] = metaFields($id, ['only_on_homepage', 't_text']);
 			$result['main_content'] = applyContentFilter(meta($id, 'main_content'));
 
 			break;
