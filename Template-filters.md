@@ -61,12 +61,12 @@ Lets add WPML Strings translate filter
 ```
 // in functions.php
 
-MangoPressTemplatingFilterSet::$set['translate'] = function($string, $default = null, $domain = 'theme') {
-  return icl_t($domain, $string, $default);
+MangoPressTemplatingFilterSet::$set['translate'] = function($string, $domain = 'theme') {  
+  return __($string, $domain);
 };
 
 // in template:
-{'my string to translate'|translate}
+{='my string to translate'|translate}
 
 // also available through macro
 {_'my string to translate'}
