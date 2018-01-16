@@ -58,7 +58,7 @@ Formats number, appends `,-` when no decimals and appends `Kč`.
 # Add your custom filters
 
 Lets add WPML Strings translate filter
-```
+```php
 // in functions.php
 
 MangoPressTemplatingFilterSet::$set['translate'] = function($string, $domain = 'theme') {  
