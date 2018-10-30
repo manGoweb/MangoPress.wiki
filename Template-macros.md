@@ -93,3 +93,9 @@ Just repeats the same code `$count` times (5 by default).
   {dump rand()}
 {/repeat}
 ```
+
+---
+
+##### `{shape $name}`
+
+Renders shape. E.g. `{shape mangoweb}` renders manGoweb logo.
