@@ -15,6 +15,9 @@ Like `{var $x = 'y'}` macro, but `set` executes filters and assigns the result t
 // filter is ignored
 // $slug = 'Žlutá liška'
 
+<b>{var $slug = ($name | webalize)}</b>
+// $slug = 'zluta-liska'
+
 <b>{set $slug = $name | webalize}</b>
 // $slug = 'zluta-liska'
 </pre>
